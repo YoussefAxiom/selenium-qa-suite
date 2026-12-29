@@ -14,5 +14,5 @@
 | --- | --- | --- |
 | Uploaded | done | this repository |
 | Explained | done | the README maps each test to the claim it proves |
-| Practiced | done | real runs against a live site, report committed |
-| Mastered | **not claimed** | would need a suite maintained across a site change, or a Page Object refactor plus flake rate measured over many runs |
+| Practiced | **not recorded** | the rule is that this level needs Youssef to have solved an exercise himself; nothing stored here is evidence of that |
+| Mastered | **not recorded** | needs evidence beyond the level above, and the cell stays empty without it |
