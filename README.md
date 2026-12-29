@@ -129,3 +129,9 @@ src/test/java/com/ace/qa/
 ## Licence and use
 
 Private work. Not published, not deployed, no repository created.
+
+## Interview question
+
+**What separates a UI suite you can trust from one that fails randomly, and where does this suite spend its effort?**
+
+Three things: one target site so a red build has one cause, assertions on relations instead of magic numbers (a line total must equal price times quantity, a sub-category page must be a strict subset of the full catalogue), and a fresh browser per test so no cart state leaks between tests. The effort goes into the assertions, not the clicking: a test that only proves a page loaded proves nothing a smoke check would not.
