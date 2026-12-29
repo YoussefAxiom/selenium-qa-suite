@@ -1,5 +1,6 @@
 target/
 screenshots/
+!docs/screenshots/
 .idea/
 *.iml
 .DS_Store
