@@ -1,0 +1,37 @@
+Google LLC
+Copyright 2026 Google LLC. All rights reserved.
+Google Chrome	159.0.8154.58 (Official Build) (x86_64) 
+Revision	dddaafb376caed960222ec039fe068737c3bb2db-refs/branch-heads/8154@{#2442}
+OS	Linux
+JavaScript	V8 15.9.128.52
+User Agent	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36
+Command Line	/opt/google/chrome/chrome --allow-pre-commit-input --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-client-side-phishing-detection --disable-default-apps --disable-dev-shm-usage --disable-features=IgnoreDuplicateNavs,Prewarm --disable-gpu --disable-hang-monitor --disable-notifications --disable-popup-blocking --disable-prompt-on-repost --disable-sync --enable-automation --enable-logging --headless=new --lang=en-US --log-level=0 --no-first-run --no-service-autorun --password-store=basic --remote-debugging-port=0 --test-type=webdriver --use-mock-keychain --user-data-dir=/tmp/org.chromium.Chromium.scoped_dir.E8Aa6N --window-size=1920,1080 --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end data:,
+Executable Path	/opt/google/chrome/chrome
+Profile Path	/tmp/org.chromium.Chromium.scoped_dir.E8Aa6N/Default
+Variations Source	command line or about flags
+Command-line Variations	eyJkaXNhYmxlLWZlYXR1cmVzIjoiSWdub3JlRHVwbGljYXRlTmF2cyxQYWlu...	
+Active Variations	b6f29041-9af5ba90
+f4f00e05-ca7d8d80
+9481ce98-3d47f4f4
+70678518-dee66fa8
+be338734-dee66fa8
+5f9907a9-dee66fa8
+8eeccb9a-dee66fa8
+2b465683-dee66fa8
+52fc7926-dee66fa8
+bc9b361d-dee66fa8
+a41a7188-dee66fa8
+ff71bfdc-dee66fa8
+251fc742-dee66fa8
+2159dd0c-dee66fa8
+4330e9a4-dee66fa8
+e7cc79d5-dee66fa8
+4b935545-bb2d3403
+9a38bae3-6046c8a7
+2d1e43a3-3d47f4f4
+370ace14-3f4a17df
+386dc267-3d47f4f4
+d69d967d-4866ef6e
+a4406b35-1657e2d6
+408da146-1657e2d6
+	

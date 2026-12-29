@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Default run: Automation Exercise only. One site, one explicit permission. -->
+<suite name="Functional QA Suite - Automation Exercise" verbose="1" parallel="none">
+
+  <listeners>
+    <listener class-name="com.ace.qa.core.TestListener"/>
+  </listeners>
+
+  <test name="Automation Exercise - browse">
+    <classes>
+      <class name="com.ace.qa.ae.BrowseTest"/>
+    </classes>
+  </test>
+
+  <test name="Automation Exercise - cart">
+    <classes>
+      <class name="com.ace.qa.ae.CartTest"/>
+    </classes>
+  </test>
+
+</suite>

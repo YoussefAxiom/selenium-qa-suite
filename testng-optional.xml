@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Optional, separately scoped suite. NOT part of the default run.
+  Only used when you explicitly want the sorting demo on a second site:
+    mvn test -Dsuite.xml=testng-optional.xml
+-->
+<suite name="Optional - The Internet sorting demo" verbose="1" parallel="none">
+
+  <listeners>
+    <listener class-name="com.ace.qa.core.TestListener"/>
+  </listeners>
+
+  <test name="The Internet - sorting">
+    <classes>
+      <class name="com.ace.qa.internet.SortingTest"/>
+    </classes>
+  </test>
+
+</suite>
