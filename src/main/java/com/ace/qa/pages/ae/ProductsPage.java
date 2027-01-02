@@ -75,11 +75,17 @@ public class ProductsPage {
     /** Clicks a sub-category in the left sidebar, e.g. panel "Women" -> "Dress". */
     public ProductsPage openSubCategory(String panel, String linkText) {
         By heading = By.cssSelector("a[href='#" + panel + "']");
-        WebElement panelHeading = wait.until(ExpectedConditions.presenceOfElementLocated(heading));
+        By panelBody = By.id(panel);
+        WebElement panelHeading = wait.until(ExpectedConditions.elementToBeClickable(heading));
         com.ace.qa.support.Dom.scrollTo(driver, panelHeading);
-        if (!driver.findElement(By.id(panel)).isDisplayed()) {
-            panelHeading.click();
-            wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(panel)));
+        if (!driver.findElement(panelBody).isDisplayed()) {
+            // The page injects its own overlays over the sidebar; a plain click can be swallowed,
+            // so click through the DOM and retry once before giving up.
+            com.ace.qa.support.Dom.jsClick(driver, panelHeading);
+            if (!panelBecomesVisible(panelBody)) {
+                com.ace.qa.support.Dom.jsClick(driver, driver.findElement(heading));
+                wait.until(ExpectedConditions.visibilityOfElementLocated(panelBody));
+            }
         }
         String xpath = "//div[@id='" + panel + "']//li/a[normalize-space()='" + linkText + "']";
         WebElement link = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
@@ -88,6 +94,16 @@ public class ProductsPage {
         wait.until(ExpectedConditions.urlContains("/category_products/"));
         wait.until(ExpectedConditions.visibilityOfElementLocated(TILES));
         return this;
+    }
+
+    private boolean panelBecomesVisible(By panelBody) {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(panelBody));
+            return true;
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return false;
+        }
     }
 
     public String heading() {
