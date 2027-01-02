@@ -81,8 +81,10 @@ public class ProductsPage {
         if (!driver.findElement(panelBody).isDisplayed()) {
             // The page injects its own overlays over the sidebar; a plain click can be swallowed,
             // so click through the DOM and retry once before giving up.
+            dismissAdVignette();
             com.ace.qa.support.Dom.jsClick(driver, panelHeading);
             if (!panelBecomesVisible(panelBody)) {
+                dismissAdVignette();
                 com.ace.qa.support.Dom.jsClick(driver, driver.findElement(heading));
                 wait.until(ExpectedConditions.visibilityOfElementLocated(panelBody));
             }
@@ -90,10 +92,43 @@ public class ProductsPage {
         String xpath = "//div[@id='" + panel + "']//li/a[normalize-space()='" + linkText + "']";
         WebElement link = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
         com.ace.qa.support.Dom.scrollTo(driver, link);
-        link.click();
+        // The sidebar link is covered by the same ad overlay, so clear it and dispatch through the DOM.
+        dismissAdVignette();
+        com.ace.qa.support.Dom.jsClick(driver, link);
         wait.until(ExpectedConditions.urlContains("/category_products/"));
         wait.until(ExpectedConditions.visibilityOfElementLocated(TILES));
         return this;
+    }
+
+    /**
+     * The practice site shows a Google AdSense vignette interstitial over the page. While it is up it
+     * takes the click and leaves "#google_vignette" in the URL, so close it and remove it before we
+     * interact with the page. It is a no-op when no overlay is present.
+     */
+    private void dismissAdVignette() {
+        ((JavascriptExecutor) driver).executeScript(
+                "var vw = window.innerWidth, vh = window.innerHeight;"
+                + "var overlay = document.getElementById('google_vignette');"
+                + "if (!overlay) {"
+                + "  var frames = document.querySelectorAll('iframe');"
+                + "  for (var i = 0; i < frames.length; i++) {"
+                + "    var box = frames[i].getBoundingClientRect();"
+                + "    var style = window.getComputedStyle(frames[i]);"
+                + "    if (style.position === 'fixed' && box.width >= vw * 0.8 && box.height >= vh * 0.8) {"
+                + "      overlay = frames[i];"
+                + "      break;"
+                + "    }"
+                + "  }"
+                + "}"
+                + "if (overlay) {"
+                + "  var closer = overlay.querySelector('[aria-label*=lose], [id*=dismiss], [class*=dismiss], [id*=close], [class*=close]');"
+                + "  if (closer) { try { closer.click(); } catch (e) { } }"
+                + "  var root = overlay.closest('#google_vignette') || overlay;"
+                + "  if (root && root.parentNode) { root.parentNode.removeChild(root); }"
+                + "  if (location.hash === '#google_vignette') {"
+                + "    history.replaceState(null, '', location.pathname + location.search);"
+                + "  }"
+                + "}");
     }
 
     private boolean panelBecomesVisible(By panelBody) {
