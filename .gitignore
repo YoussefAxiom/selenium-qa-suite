@@ -5,3 +5,12 @@ screenshots/
 *.iml
 .DS_Store
 drivers/
+
+# local secrets and key files
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
